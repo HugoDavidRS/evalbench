@@ -149,6 +149,8 @@ def test_validar(entorno: Path, ruta_mini: Path) -> None:
     malo.write_text("nombre: x\n", encoding="utf-8")
     codigo, salida = invocar("validar", str(ruta_mini), str(malo))
     assert codigo == 1
+    # Rich ajusta las líneas al ancho de la consola y la ruta temporal de Linux es larga.
+    salida = " ".join(salida.split())
     assert "mini.yaml: 3 casos, prompts v1, v2" in salida
     assert "no es una suite válida" in salida
 
