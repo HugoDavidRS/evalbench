@@ -1,0 +1,74 @@
+name: Evaluación
+
+# Corre las suites contra los casetes grabados (sin llamar al modelo) y compara con la línea
+# base de cada suite. Si un cambio en un prompt o en una suite baja la calidad, el job falla y el
+# resumen del workflow muestra qué casos empeoraron.
+#
+# Si el repositorio tiene el secreto GEMINI_API_KEY, las respuestas que falten en el casete se
+# piden al modelo (modo grabar); sin el secreto, un casete incompleto hace fallar el job.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "suites/**"
+      - "casetes/**"
+      - "baselines/**"
+      - "src/**"
+      - ".github/workflows/evaluacion.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluar:
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [tickets-soporte, respuestas-politicas]
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      EVALBENCH_DB: ${{ runner.temp }}/historial.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -U pip
+      - run: pip install -e .
+
+      - name: Validar la suite
+        run: evalbench validar suites/${{ matrix.suite }}.yaml
+
+      - name: Correr con el casete
+        run: |
+          modo=reproducir
+          if [ -n "$GEMINI_API_KEY" ]; then modo=grabar; fi
+          prompt=$(python -c "import json; print(json.load(open('baselines/${{ matrix.suite }}.json'))['prompt'])")
+          evalbench run suites/${{ matrix.suite }}.yaml -p "$prompt" \
+            --casete casetes/${{ matrix.suite }}.jsonl --modo "$modo" \
+            --etiqueta "${GITHUB_SHA::7}" --exportar resultado.json
+
+      - name: Comparar con la línea base
+        run: |
+          set +e
+          evalbench comparar baselines/${{ matrix.suite }}.json resultado.json \
+            --formato md --salida comparacion.md > /dev/null
+          codigo=$?
+          set -e
+          cat comparacion.md >> "$GITHUB_STEP_SUMMARY"
+          exit $codigo
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluacion-${{ matrix.suite }}
+          path: |
+            resultado.json
+            comparacion.md
+          if-no-files-found: ignore

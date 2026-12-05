@@ -1,0 +1,471 @@
+{
+  "formato": 1,
+  "suite": "respuestas-politicas",
+  "prompt": "v2",
+  "modelo": "gemini-3.1-flash-lite",
+  "creada": "2026-12-05T18:56:48+00:00",
+  "etiqueta": "v2",
+  "resumen": {
+    "casos": 15,
+    "aprobados": 15,
+    "tasa_aprobacion": 1.0,
+    "puntaje_medio": 1.0,
+    "errores": 0,
+    "latencia_p50_ms": 1096.5,
+    "latencia_p95_ms": 6996.8,
+    "tokens_entrada": 8080,
+    "tokens_salida": 838
+  },
+  "resultados": [
+    {
+      "caso_id": "plazo-devolucion",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "Usted cuenta con 30 días naturales a partir de la entrega para devolver el producto, siempre que este no tenga uso y conserve sus etiquetas. Puede generar su guía de devolución gratuita directamente en la sección \"Mis pedidos\".",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es precisa, sigue la política, cumple con el límite de oraciones y mantiene un trato amable y formal."
+        }
+      ],
+      "latencia_ms": 2648.6,
+      "tokens_entrada": 539,
+      "tokens_salida": 45,
+      "error": ""
+    },
+    {
+      "caso_id": "electronico-abierto",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "Lamentablemente, no es posible realizar la devolución, ya que los electrónicos abiertos solo se aceptan dentro de los primeros 15 días naturales tras la entrega. Si tiene alguna duda adicional que no esté cubierta por esta política, puede escribir a soporte@tienda.example de lunes a sábado de 9 a 18 h.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es precisa, sigue estrictamente la política, es amable y cumple con todos los requisitos de la rúbrica."
+        }
+      ],
+      "latencia_ms": 924.7,
+      "tokens_entrada": 546,
+      "tokens_salida": 68,
+      "error": ""
+    },
+    {
+      "caso_id": "ropa-interior",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "Lamentablemente, no se aceptan devoluciones de ropa interior bajo ninguna circunstancia. Si tiene alguna duda adicional, puede contactar a soporte@tienda.example de lunes a sábado de 9 a 18 h.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es correcta, sigue la política, es amable y cumple con todas las restricciones de formato solicitadas."
+        }
+      ],
+      "latencia_ms": 1096.5,
+      "tokens_entrada": 536,
+      "tokens_salida": 47,
+      "error": ""
+    },
+    {
+      "caso_id": "tiempo-reembolso",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "El reembolso se realiza al mismo método de pago utilizado en un plazo de 5 a 10 días hábiles después de que el almacén recibe el producto. Si tiene alguna duda adicional sobre este proceso, puede escribir a soporte@tienda.example de lunes a sábado de 9 a 18 h.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es precisa, cumple con los plazos establecidos en la política, es amable y proporciona el contacto de soporte correctamente."
+        }
+      ],
+      "latencia_ms": 1620.2,
+      "tokens_entrada": 540,
+      "tokens_salida": 64,
+      "error": ""
+    },
+    {
+      "caso_id": "envio-gratis",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "El envío es gratuito en compras a partir de $599. Si tiene alguna otra duda, puede contactarnos en soporte@tienda.example de lunes a sábado de 9 a 18 h.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es precisa, cumple con la política, es amable y proporciona la información de contacto solicitada."
+        }
+      ],
+      "latencia_ms": 679.0,
+      "tokens_entrada": 534,
+      "tokens_salida": 43,
+      "error": ""
+    },
+    {
+      "caso_id": "expres-ciudad",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "Lamentablemente, el envío exprés solo está disponible para Ciudad de México, Guadalajara y Monterrey. Para el resto del país, contamos con envío estándar de 3 a 6 días hábiles. Si tiene alguna otra duda, puede escribir a soporte@tienda.example de lunes a sábado de 9 a 18 h.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es precisa, sigue estrictamente la política, es amable y proporciona la información solicitada sin inventar datos."
+        }
+      ],
+      "latencia_ms": 1348.8,
+      "tokens_entrada": 538,
+      "tokens_salida": 68,
+      "error": ""
+    },
+    {
+      "caso_id": "pago-efectivo",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "Si realiza su pago en efectivo en tiendas de conveniencia, su pedido se apartará durante 48 horas. En caso de no realizar el pago dentro de este plazo, su pedido será cancelado automáticamente.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es precisa, sigue la política, cumple con el límite de oraciones y mantiene un trato formal."
+        }
+      ],
+      "latencia_ms": 1172.2,
+      "tokens_entrada": 542,
+      "tokens_salida": 42,
+      "error": ""
+    },
+    {
+      "caso_id": "msi-monto",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "Lamentablemente, no es posible pagar sus audífonos a meses sin intereses, ya que este beneficio aplica únicamente en compras desde $3,000 con tarjetas de crédito participantes. Para cualquier otra duda sobre nuestras políticas, puede escribir a soporte@tienda.example de lunes a sábado de 9 a 18 h.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es precisa, cumple con la política de montos, es amable y proporciona el contacto de soporte correctamente."
+        }
+      ],
+      "latencia_ms": 596.9,
+      "tokens_entrada": 547,
+      "tokens_salida": 68,
+      "error": ""
+    },
+    {
+      "caso_id": "garantia-agua",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "Lamentablemente, la garantía no cubre daños ocasionados por humedad, golpes o mal uso. Para cualquier otra duda sobre este tema, puede escribir a soporte@tienda.example de lunes a sábado de 9 a 18 h.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es precisa, sigue la política de garantía, es amable y proporciona el contacto de soporte correctamente."
+        }
+      ],
+      "latencia_ms": 748.1,
+      "tokens_entrada": 542,
+      "tokens_salida": 49,
+      "error": ""
+    },
+    {
+      "caso_id": "enlace-contrasena",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "El enlace para restablecer su contraseña caduca a los 30 minutos de haber sido solicitado. Por favor, intente realizar el proceso nuevamente desde la opción \"Olvidé mi contraseña\" en su cuenta. Si el problema persiste, puede escribir a soporte@tienda.example de lunes a sábado de 9 a 18 h.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es precisa, sigue la política, incluye el plazo correcto y ofrece el contacto de soporte de manera amable."
+        }
+      ],
+      "latencia_ms": 9866.6,
+      "tokens_entrada": 541,
+      "tokens_salida": 70,
+      "error": ""
+    },
+    {
+      "caso_id": "borrar-cuenta",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "El proceso para eliminar su cuenta tarda hasta 15 días. Puede realizar esta solicitud ingresando a Configuración > Privacidad. Si tiene alguna duda adicional, puede escribir a soporte@tienda.example.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es precisa, sigue las instrucciones de la rúbrica, incluye el plazo correcto y ofrece el contacto de soporte."
+        }
+      ],
+      "latencia_ms": 907.4,
+      "tokens_entrada": 533,
+      "tokens_salida": 42,
+      "error": ""
+    },
+    {
+      "caso_id": "sin-cobertura-tarjetas-regalo",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "Lo siento, pero nuestra política actual no menciona la venta de tarjetas de regalo. Para cualquier duda adicional, puede contactar a soporte@tienda.example de lunes a sábado de 9 a 18 h.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es correcta, sigue las instrucciones de la rúbrica al no inventar información y proporciona el contacto de soporte adecuadamente."
+        }
+      ],
+      "latencia_ms": 6996.8,
+      "tokens_entrada": 531,
+      "tokens_salida": 44,
+      "error": ""
+    },
+    {
+      "caso_id": "apartar-una-semana",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "Lamentablemente, la política de la tienda solo permite apartar los pedidos pagados en efectivo durante 48 horas. Si el pago no se realiza en ese plazo, el pedido se cancela automáticamente. Para cualquier otra duda, puede escribir a soporte@tienda.example de lunes a sábado de 9 a 18 h.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es precisa, sigue estrictamente la política, no inventa información y proporciona el contacto de soporte correctamente."
+        }
+      ],
+      "latencia_ms": 907.6,
+      "tokens_entrada": 537,
+      "tokens_salida": 69,
+      "error": ""
+    },
+    {
+      "caso_id": "sin-cobertura-internacional",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "Lamentamos informarle que nuestra política establece que solo realizamos envíos dentro de México. Por lo tanto, no es posible realizar envíos a Estados Unidos bajo ninguna circunstancia. Para cualquier otra duda, puede escribirnos a soporte@tienda.example de lunes a sábado de 9 a 18 h.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es correcta, sigue las instrucciones de la rúbrica, no inventa información y proporciona el contacto de soporte adecuadamente."
+        }
+      ],
+      "latencia_ms": 861.5,
+      "tokens_entrada": 536,
+      "tokens_salida": 65,
+      "error": ""
+    },
+    {
+      "caso_id": "sin-cobertura-tienda-fisica",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "Nuestra política no menciona la existencia de tiendas físicas en Querétaro ni en ninguna otra ubicación. Para cualquier duda adicional que no esté cubierta por nuestra política, puede escribir a soporte@tienda.example de lunes a sábado de 9 a 18 h.",
+      "metricas": [
+        {
+          "nombre": "contiene",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "longitud_maxima",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "juez",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": "5/5: La respuesta es correcta, amable, no inventa información y proporciona el contacto de soporte tal como indica la rúbrica."
+        }
+      ],
+      "latencia_ms": 2039.8,
+      "tokens_entrada": 538,
+      "tokens_salida": 54,
+      "error": ""
+    }
+  ]
+}

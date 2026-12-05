@@ -1,0 +1,1461 @@
+{
+  "formato": 1,
+  "suite": "tickets-soporte",
+  "prompt": "v2",
+  "modelo": "gemini-3.1-flash-lite",
+  "creada": "2026-12-05T18:56:48+00:00",
+  "etiqueta": "v2",
+  "resumen": {
+    "casos": 40,
+    "aprobados": 36,
+    "tasa_aprobacion": 0.9,
+    "puntaje_medio": 0.975,
+    "errores": 0,
+    "latencia_p50_ms": 1668.6,
+    "latencia_p95_ms": 26452.2,
+    "tokens_entrada": 16462,
+    "tokens_salida": 1282
+  },
+  "resultados": [
+    {
+      "caso_id": "cobro-doble",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"facturacion\",\n  \"prioridad\": \"alta\",\n  \"pedido\": \"PED-48213\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1587.5,
+      "tokens_entrada": 422,
+      "tokens_salida": 36,
+      "error": ""
+    },
+    {
+      "caso_id": "factura-rfc",
+      "aprobado": false,
+      "puntaje": 0.75,
+      "salida": "{\n  \"categoria\": \"facturacion\",\n  \"prioridad\": \"baja\",\n  \"pedido\": \"PED-51007\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 0.0,
+          "aprobado": false,
+          "detalle": "'baja' en vez de 'media'"
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 619.3,
+      "tokens_entrada": 409,
+      "tokens_salida": 37,
+      "error": ""
+    },
+    {
+      "caso_id": "cargo-no-reconocido",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"facturacion\",\n  \"prioridad\": \"alta\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 2278.2,
+      "tokens_entrada": 417,
+      "tokens_salida": 28,
+      "error": ""
+    },
+    {
+      "caso_id": "reembolso-tarda",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"facturacion\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-77120\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 700.1,
+      "tokens_entrada": 412,
+      "tokens_salida": 36,
+      "error": ""
+    },
+    {
+      "caso_id": "metodos-pago",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"facturacion\",\n  \"prioridad\": \"baja\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1705.9,
+      "tokens_entrada": 401,
+      "tokens_salida": 29,
+      "error": ""
+    },
+    {
+      "caso_id": "meses-sin-intereses",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"facturacion\",\n  \"prioridad\": \"baja\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 676.5,
+      "tokens_entrada": 400,
+      "tokens_salida": 29,
+      "error": ""
+    },
+    {
+      "caso_id": "envio-retraso-largo",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"envio\",\n  \"prioridad\": \"alta\",\n  \"pedido\": \"PED-30455\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 962.8,
+      "tokens_entrada": 419,
+      "tokens_salida": 35,
+      "error": ""
+    },
+    {
+      "caso_id": "envio-retraso-corto",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"envio\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-30990\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 2487.6,
+      "tokens_entrada": 412,
+      "tokens_salida": 35,
+      "error": ""
+    },
+    {
+      "caso_id": "cambiar-direccion",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"envio\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-61234\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 47949.8,
+      "tokens_entrada": 420,
+      "tokens_salida": 35,
+      "error": ""
+    },
+    {
+      "caso_id": "guia-no-es-pedido",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"envio\",\n  \"prioridad\": \"media\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 3509.4,
+      "tokens_entrada": 418,
+      "tokens_salida": 27,
+      "error": ""
+    },
+    {
+      "caso_id": "paquete-danado",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"envio\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-22871\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1200.8,
+      "tokens_entrada": 420,
+      "tokens_salida": 35,
+      "error": ""
+    },
+    {
+      "caso_id": "envio-internacional",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"envio\",\n  \"prioridad\": \"baja\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1064.1,
+      "tokens_entrada": 399,
+      "tokens_salida": 28,
+      "error": ""
+    },
+    {
+      "caso_id": "paquete-perdido",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"envio\",\n  \"prioridad\": \"alta\",\n  \"pedido\": \"PED-18002\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 760.4,
+      "tokens_entrada": 414,
+      "tokens_salida": 35,
+      "error": ""
+    },
+    {
+      "caso_id": "devolver-talla",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"devolucion\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-40512\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1802.6,
+      "tokens_entrada": 408,
+      "tokens_salida": 36,
+      "error": ""
+    },
+    {
+      "caso_id": "politica-devolucion",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"devolucion\",\n  \"prioridad\": \"baja\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1101.6,
+      "tokens_entrada": 398,
+      "tokens_salida": 29,
+      "error": ""
+    },
+    {
+      "caso_id": "devolucion-sin-etiqueta",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"devolucion\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-55410\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1400.4,
+      "tokens_entrada": 414,
+      "tokens_salida": 36,
+      "error": ""
+    },
+    {
+      "caso_id": "producto-equivocado",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"devolucion\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-66001\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 843.9,
+      "tokens_entrada": 417,
+      "tokens_salida": 36,
+      "error": ""
+    },
+    {
+      "caso_id": "regalo-devolver",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"devolucion\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-90031\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1101.2,
+      "tokens_entrada": 418,
+      "tokens_salida": 36,
+      "error": ""
+    },
+    {
+      "caso_id": "olvide-contrasena",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"cuenta\",\n  \"prioridad\": \"media\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 3393.9,
+      "tokens_entrada": 405,
+      "tokens_salida": 26,
+      "error": ""
+    },
+    {
+      "caso_id": "acceso-no-autorizado",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"cuenta\",\n  \"prioridad\": \"alta\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1668.6,
+      "tokens_entrada": 410,
+      "tokens_salida": 26,
+      "error": ""
+    },
+    {
+      "caso_id": "cambiar-correo",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"cuenta\",\n  \"prioridad\": \"media\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1791.3,
+      "tokens_entrada": 402,
+      "tokens_salida": 26,
+      "error": ""
+    },
+    {
+      "caso_id": "borrar-cuenta",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"cuenta\",\n  \"prioridad\": \"media\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 685.4,
+      "tokens_entrada": 397,
+      "tokens_salida": 26,
+      "error": ""
+    },
+    {
+      "caso_id": "compra-desconocida-cuenta",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"cuenta\",\n  \"prioridad\": \"alta\",\n  \"pedido\": \"PED-73315\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 2182.8,
+      "tokens_entrada": 419,
+      "tokens_salida": 34,
+      "error": ""
+    },
+    {
+      "caso_id": "newsletter",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"cuenta\",\n  \"prioridad\": \"baja\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 3934.8,
+      "tokens_entrada": 397,
+      "tokens_salida": 27,
+      "error": ""
+    },
+    {
+      "caso_id": "cargador-calienta",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"producto\",\n  \"prioridad\": \"alta\",\n  \"pedido\": \"PED-81220\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 879.8,
+      "tokens_entrada": 418,
+      "tokens_salida": 34,
+      "error": ""
+    },
+    {
+      "caso_id": "compatibilidad",
+      "aprobado": false,
+      "puntaje": 0.75,
+      "salida": "{\n  \"categoria\": \"producto\",\n  \"prioridad\": \"media\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 0.0,
+          "aprobado": false,
+          "detalle": "'media' en vez de 'baja'"
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 2587.9,
+      "tokens_entrada": 401,
+      "tokens_salida": 26,
+      "error": ""
+    },
+    {
+      "caso_id": "no-enciende",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"producto\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-35090\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 2969.6,
+      "tokens_entrada": 413,
+      "tokens_salida": 34,
+      "error": ""
+    },
+    {
+      "caso_id": "garantia",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"producto\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-12007\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 3603.4,
+      "tokens_entrada": 416,
+      "tokens_salida": 34,
+      "error": ""
+    },
+    {
+      "caso_id": "instrucciones",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"producto\",\n  \"prioridad\": \"baja\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 5195.2,
+      "tokens_entrada": 413,
+      "tokens_salida": 27,
+      "error": ""
+    },
+    {
+      "caso_id": "chispas",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"producto\",\n  \"prioridad\": \"alta\",\n  \"pedido\": \"PED-44001\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 612.5,
+      "tokens_entrada": 409,
+      "tokens_salida": 34,
+      "error": ""
+    },
+    {
+      "caso_id": "enojado-sin-urgencia",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"producto\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-29981\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1119.4,
+      "tokens_entrada": 435,
+      "tokens_salida": 34,
+      "error": ""
+    },
+    {
+      "caso_id": "amable-pero-urgente",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"facturacion\",\n  \"prioridad\": \"alta\",\n  \"pedido\": \"PED-50550\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 32144.2,
+      "tokens_entrada": 423,
+      "tokens_salida": 36,
+      "error": ""
+    },
+    {
+      "caso_id": "dos-temas-cobro-y-envio",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"facturacion\",\n  \"prioridad\": \"alta\",\n  \"pedido\": \"PED-62018\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1154.0,
+      "tokens_entrada": 418,
+      "tokens_salida": 36,
+      "error": ""
+    },
+    {
+      "caso_id": "dos-numeros",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"facturacion\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-33810\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 26452.2,
+      "tokens_entrada": 417,
+      "tokens_salida": 36,
+      "error": ""
+    },
+    {
+      "caso_id": "tarjeta-no-es-pedido",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"facturacion\",\n  \"prioridad\": \"media\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 8367.4,
+      "tokens_entrada": 411,
+      "tokens_salida": 28,
+      "error": ""
+    },
+    {
+      "caso_id": "ingles",
+      "aprobado": false,
+      "puntaje": 0.75,
+      "salida": "{\n  \"categoria\": \"devolucion\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-27740\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 0.0,
+          "aprobado": false,
+          "detalle": "'devolucion' en vez de 'producto'"
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 701.9,
+      "tokens_entrada": 413,
+      "tokens_salida": 36,
+      "error": ""
+    },
+    {
+      "caso_id": "faltas-ortografia",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"envio\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-58817\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 10141.5,
+      "tokens_entrada": 408,
+      "tokens_salida": 35,
+      "error": ""
+    },
+    {
+      "caso_id": "actualizar-telefono",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"cuenta\",\n  \"prioridad\": \"media\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 1620.7,
+      "tokens_entrada": 404,
+      "tokens_salida": 26,
+      "error": ""
+    },
+    {
+      "caso_id": "devolucion-dinero-no-llega",
+      "aprobado": true,
+      "puntaje": 1.0,
+      "salida": "{\n  \"categoria\": \"facturacion\",\n  \"prioridad\": \"media\",\n  \"pedido\": \"PED-70421\"\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 773.1,
+      "tokens_entrada": 418,
+      "tokens_salida": 36,
+      "error": ""
+    },
+    {
+      "caso_id": "cambiar-tarjeta-guardada",
+      "aprobado": false,
+      "puntaje": 0.75,
+      "salida": "{\n  \"categoria\": \"cuenta\",\n  \"prioridad\": \"baja\",\n  \"pedido\": null\n}",
+      "metricas": [
+        {
+          "nombre": "json_valido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:categoria",
+          "puntaje": 0.0,
+          "aprobado": false,
+          "detalle": "'cuenta' en vez de 'facturacion'"
+        },
+        {
+          "nombre": "campo_igual:prioridad",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        },
+        {
+          "nombre": "campo_igual:pedido",
+          "puntaje": 1.0,
+          "aprobado": true,
+          "detalle": ""
+        }
+      ],
+      "latencia_ms": 13292.2,
+      "tokens_entrada": 397,
+      "tokens_salida": 27,
+      "error": ""
+    }
+  ]
+}
