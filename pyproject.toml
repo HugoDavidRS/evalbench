@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -12,11 +12,11 @@ license-files = ["LICENSE"]
 authors = [{ name = "Hugo David Rosas Labra" }]
 requires-python = ">=3.11"
 dependencies = [
-  "google-genai>=1.0",
-  "pydantic>=2.7",
-  "pyyaml>=6.0",
-  "rich>=13.7",
-  "typer>=0.12",
+  "google-genai>=3.6.1",
+  "pydantic>=2.14.4",
+  "pyyaml>=6.0.4",
+  "rich>=15.0.0",
+  "typer>=0.29.3",
 ]
 classifiers = [
   "Programming Language :: Python :: 3",
@@ -32,12 +32,12 @@ evalbench = "evalbench.cli:app"
 
 [dependency-groups]
 dev = [
-  "mypy>=1.11",
-  "pytest>=8.3",
-  "pytest-asyncio>=0.24",
-  "pytest-cov>=5.0",
-  "ruff>=0.6",
-  "types-PyYAML>=6.0",
+  "mypy>=2.4.1",
+  "pytest>=9.2.0",
+  "pytest-asyncio>=1.5.0",
+  "pytest-cov>=7.1.0",
+  "ruff>=0.17.6",
+  "types-PyYAML>=6.0.12.20261122",
 ]
 
 [tool.ruff]
