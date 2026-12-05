@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Comparación · evalbench{% endblock %}
+{% block contenido %}
+  {% set b = cmp.base %}{% set n = cmp.nueva %}
+  <p class="miga"><a href="/?suite={{ b.suite }}">{{ b.suite }}</a> / comparación</p>
+  <div class="veredicto {{ cmp.veredicto }}">
+    <strong>{{ {'mejora': 'Mejora significativa', 'regresion': 'Regresión', 'sin_cambio': 'Sin cambio significativo'}[cmp.veredicto] }}</strong>
+    <span>prompt {{ b.prompt }} (#{{ b.id }}) → prompt {{ n.prompt }} (#{{ n.id }})</span>
+  </div>
+
+  <section class="panel">
+    <table>
+      <thead><tr><th></th><th class="num">Base #{{ b.id }}</th><th class="num">Nueva #{{ n.id }}</th><th class="num">Diferencia</th></tr></thead>
+      <tbody>
+        <tr><td>Tasa de aprobación</td><td class="num">{{ b.tasa_aprobacion|pct }}</td><td class="num">{{ n.tasa_aprobacion|pct }}</td><td class="num">{{ cmp.diferencia_tasa|pp }}</td></tr>
+        <tr><td>Puntaje medio</td><td class="num">{{ '%.3f'|format(b.puntaje_medio) }}</td><td class="num">{{ '%.3f'|format(n.puntaje_medio) }}</td><td class="num">{{ '%+.3f'|format(cmp.diferencia_puntaje) }} <span class="sutil">IC 95 % [{{ '%+.3f'|format(cmp.intervalo_puntaje[0]) }}, {{ '%+.3f'|format(cmp.intervalo_puntaje[1]) }}]</span></td></tr>
+        <tr><td>Latencia p50</td><td class="num">{{ '%.0f'|format(b.latencia(50)) }} ms</td><td class="num">{{ '%.0f'|format(n.latencia(50)) }} ms</td><td></td></tr>
+        <tr><td>Tokens de salida</td><td class="num">{{ '{:,}'.format(b.tokens_salida) }}</td><td class="num">{{ '{:,}'.format(n.tokens_salida) }}</td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="sutil">{{ cmp.casos_comunes }} casos pareados · {{ cmp.arreglos|length }} arreglados · {{ cmp.regresiones|length }} con regresión · McNemar exacto p = {{ '%.3f'|format(cmp.p_mcnemar) }}</p>
+  </section>
+
+  {% for titulo, lista, clase in [('Regresiones', cmp.regresiones, 'mal'), ('Arreglados', cmp.arreglos, 'ok')] %}
+  {% if lista %}
+  <section class="panel">
+    <h2>{{ titulo }} ({{ lista|length }})</h2>
+    {% for cambio in lista %}
+    <details class="caso">
+      <summary><span class="estado {{ clase }}">{{ 'Ahora reprueba' if clase == 'mal' else 'Ahora aprueba' }}</span><code>{{ cambio.caso_id }}</code>
+        <span class="sutil motivo">{% if clase == 'ok' %}antes: {% endif %}{% for m in (rn if clase == 'mal' else rb)[cambio.caso_id].metricas if not m.aprobado %}{{ m.nombre }}: {{ m.detalle }}{% if not loop.last %} · {% endif %}{% endfor %}</span></summary>
+      <div class="lado-a-lado">
+        <div><h3>Base</h3><pre>{{ rb[cambio.caso_id].salida|bonito }}</pre></div>
+        <div><h3>Nueva</h3><pre>{{ rn[cambio.caso_id].salida|bonito }}</pre></div>
+      </div>
+    </details>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% endfor %}
+{% endblock %}
