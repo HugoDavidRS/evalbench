@@ -53,7 +53,7 @@ def comparacion_md(cmp: Comparacion) -> str:
         "",
         f"{cmp.casos_comunes} casos comparados: **{len(cmp.arreglos)} arreglados** y "
         f"**{len(cmp.regresiones)} con regresión**. McNemar exacto: p = {cmp.p_mcnemar:.3f} "
-        f"(α = {cmp.alfa}). Se marca regresión si la tasa cae más de {pct(cmp.max_caida)} "
+        f"(α = {cmp.alfa}). Se marca regresión si la tasa cae más de {cmp.max_caida * 100:.1f} pp "
         "o si cae de forma significativa.",
     ]
     if cmp.regresiones:
