@@ -361,3 +361,18 @@ def validar(suites: Annotated[list[Path], typer.Argument(help="Uno o más YAML."
         )
     if con_error:
         raise typer.Exit(1)
+
+
+@app.command()
+def servir(
+    host: Annotated[str, typer.Option()] = "127.0.0.1",
+    puerto: Annotated[int, typer.Option()] = 8000,
+    db: DbOpcion = None,
+) -> None:
+    """Abre el panel web con el historial."""
+    import uvicorn
+
+    from evalbench.web.app import crear_app
+
+    con.print(f"panel en http://{host}:{puerto}  (Ctrl+C para detener)")
+    uvicorn.run(crear_app(db or ruta_db()), host=host, port=puerto, log_level="warning")

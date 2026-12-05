@@ -31,6 +31,7 @@ evalbench run suites\tickets-soporte.yaml -p v2 --casete casetes\tickets-soporte
 evalbench corridas --suite tickets-soporte
 evalbench ver 1
 evalbench exportar 1 base.json
+evalbench servir --puerto 8000
 evalbench comparar base.json 2 --formato md --salida reporte.md
 ```
 
@@ -42,6 +43,7 @@ evalbench comparar base.json 2 --formato md --salida reporte.md
 | `exportar` / `importar` | Pasa corridas entre el historial y archivos JSON. |
 | `comparar` | Compara dos corridas (por número o por archivo JSON). Sale con 1 si hay regresión. |
 | `validar` | Revisa las suites sin llamar al modelo. |
+| `servir` | Abre el panel web con el historial, la tendencia y la comparación de salidas. |
 
 ## Comparar versiones
 

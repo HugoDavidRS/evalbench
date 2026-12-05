@@ -153,3 +153,14 @@ def test_validar(entorno: Path, ruta_mini: Path) -> None:
     salida = " ".join(salida.split())
     assert "mini.yaml: 3 casos, prompts v1, v2" in salida
     assert "no es una suite válida" in salida
+
+
+def test_servir_arranca_uvicorn(entorno: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import uvicorn
+
+    llamado: dict[str, object] = {}
+    monkeypatch.setattr(uvicorn, "run", lambda app, **kw: llamado.update(kw))
+    codigo, salida = invocar("servir", "--puerto", "8123")
+    assert codigo == 0
+    assert llamado["port"] == 8123
+    assert "http://127.0.0.1:8123" in salida

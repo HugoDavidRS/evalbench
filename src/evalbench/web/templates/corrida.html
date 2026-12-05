@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block titulo %}Corrida #{{ c.id }} · evalbench{% endblock %}
+{% block contenido %}
+  <p class="miga"><a href="/?suite={{ c.suite }}">{{ c.suite }}</a> / corrida #{{ c.id }}</p>
+  <h1>Prompt {{ c.prompt }} <span class="sutil">· {{ c.modelo }}</span></h1>
+  <p class="sutil">{{ c.creada|replace('T', ' ') }} UTC{% if c.etiqueta %} · {{ c.etiqueta }}{% endif %}</p>
+
+  <section class="tarjetas">
+    <div class="tarjeta"><span class="sutil">Aprobación</span><strong>{{ c.tasa_aprobacion|pct }}</strong><span class="sutil">{{ c.aprobados }} de {{ c.total }} casos</span></div>
+    <div class="tarjeta"><span class="sutil">Puntaje medio</span><strong>{{ '%.3f'|format(c.puntaje_medio) }}</strong><span class="sutil">promedio de métricas por caso</span></div>
+    <div class="tarjeta"><span class="sutil">Latencia</span><strong>{{ '%.0f'|format(c.latencia(50)) }} ms</strong><span class="sutil">p95 {{ '%.0f'|format(c.latencia(95)) }} ms</span></div>
+    <div class="tarjeta"><span class="sutil">Tokens</span><strong>{{ '{:,}'.format(c.tokens_entrada + c.tokens_salida) }}</strong><span class="sutil">{{ '{:,}'.format(c.tokens_entrada) }} entrada · {{ '{:,}'.format(c.tokens_salida) }} salida</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>Aprobación por métrica</h2>
+    <table class="barras">
+      {% for nombre, tasa in metricas %}
+      <tr>
+        <td>{{ nombre }}</td>
+        <td class="pista"><span style="width: {{ (tasa * 100)|round(1) }}%"></span></td>
+        <td class="num">{{ tasa|pct }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+
+  <section class="panel">
+    <div class="encabezado">
+      <h2>Casos</h2>
+      <nav class="pestanas">
+        <a href="?filtro=reprobados" {% if filtro != 'todos' %}aria-current="page"{% endif %}>Reprobados ({{ c.total - c.aprobados }})</a>
+        <a href="?filtro=todos" {% if filtro == 'todos' %}aria-current="page"{% endif %}>Todos ({{ c.total }})</a>
+      </nav>
+    </div>
+    {% if not casos %}<p class="sutil">Ningún caso reprobado.</p>{% endif %}
+    {% for r in casos %}
+    <details class="caso">
+      <summary>
+        <span class="estado {{ 'ok' if r.aprobado else 'mal' }}">{{ 'Aprobado' if r.aprobado else 'Reprobado' }}</span>
+        <code>{{ r.caso_id }}</code>
+        <span class="sutil motivo">{% if r.error %}{{ r.error }}{% else %}{% for m in r.metricas if not m.aprobado %}{{ m.nombre }}: {{ m.detalle }}{% if not loop.last %} · {% endif %}{% endfor %}{% endif %}</span>
+      </summary>
+      <div class="cuerpo">
+        <pre>{{ r.salida|bonito }}</pre>
+        <ul class="metricas">
+          {% for m in r.metricas %}<li class="{{ 'ok' if m.aprobado else 'mal' }}"><b>{{ m.nombre }}</b> {{ '%.2f'|format(m.puntaje) }}{% if m.detalle %} · {{ m.detalle }}{% endif %}</li>{% endfor %}
+        </ul>
+      </div>
+    </details>
+    {% endfor %}
+  </section>
+{% endblock %}
