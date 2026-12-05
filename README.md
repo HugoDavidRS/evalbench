@@ -2,7 +2,8 @@
 
 Banco de evaluación para aplicaciones con LLM. Las pruebas se escriben como **suites en YAML**
 (casos, respuestas esperadas y métricas), se corren contra **Gemini** con varias versiones de un
-prompt y cada corrida queda en un historial SQLite.
+prompt y cada corrida queda en un historial SQLite. Dos corridas se comparan **caso por caso con
+pruebas estadísticas** (McNemar exacto e intervalo bootstrap) para detectar regresiones.
 
 Las respuestas del modelo se pueden grabar en **casetes JSONL** para volver a correr una suite sin
 llamar a la API.
@@ -30,6 +31,7 @@ evalbench run suites\tickets-soporte.yaml -p v2 --casete casetes\tickets-soporte
 evalbench corridas --suite tickets-soporte
 evalbench ver 1
 evalbench exportar 1 base.json
+evalbench comparar base.json 2 --formato md --salida reporte.md
 ```
 
 | Comando | Qué hace |
@@ -38,7 +40,14 @@ evalbench exportar 1 base.json
 | `corridas` | Lista las corridas guardadas. |
 | `ver` | Muestra una corrida con todos sus casos reprobados. |
 | `exportar` / `importar` | Pasa corridas entre el historial y archivos JSON. |
+| `comparar` | Compara dos corridas (por número o por archivo JSON). Sale con 1 si hay regresión. |
 | `validar` | Revisa las suites sin llamar al modelo. |
+
+## Comparar versiones
+
+Se marca **regresión** si la tasa de aprobación cae más de lo tolerado (`--max-caida`, 2 pp por
+defecto) o si la caída es significativa según McNemar exacto sobre los casos discordantes. La
+diferencia de puntaje medio se reporta con un intervalo bootstrap pareado al 95 %.
 
 ## Escribir una suite
 

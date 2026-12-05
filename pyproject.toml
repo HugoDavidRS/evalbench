@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "evalbench"
-version = "0.1.0"
-description = "Banco de evaluación de LLM: suites en YAML, métricas e historial de corridas."
+version = "0.2.0"
+description = "Banco de evaluación de LLM: suites en YAML, métricas, comparación estadística entre versiones de prompt."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

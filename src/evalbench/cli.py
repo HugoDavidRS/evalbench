@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import sys
 from enum import StrEnum
 from pathlib import Path
 from typing import Annotated
@@ -14,10 +15,11 @@ from rich.table import Table
 
 from evalbench import __version__
 from evalbench.almacen import Almacen, ErrorAlmacen, escribir_archivo, leer_archivo
+from evalbench.comparar import Comparacion, comparar
 from evalbench.config import clave_gemini, ruta_db
 from evalbench.providers.base import ErrorProveedor, Proveedor
 from evalbench.providers.casete import ProveedorConCasete
-from evalbench.reporte import pct
+from evalbench.reporte import comparacion_md, pct, pp
 from evalbench.runner import ConReintentos, Corrida, Ritmo, ejecutar
 from evalbench.suite import SuiteError, cargar_suite
 
@@ -35,6 +37,11 @@ DbOpcion = Annotated[Path | None, typer.Option("--db", help="Base SQLite del his
 class ModoCasete(StrEnum):
     grabar = "grabar"
     reproducir = "reproducir"
+
+
+class Formato(StrEnum):
+    texto = "texto"
+    md = "md"
 
 
 def _fallar(mensaje: str, codigo: int = 2) -> typer.Exit:
@@ -234,6 +241,81 @@ def ver(corrida: Annotated[int, typer.Argument()], db: DbOpcion = None) -> None:
     except ErrorAlmacen as exc:
         raise _fallar(str(exc)) from exc
     _imprimir_corrida(c, detalle=True)
+
+
+def _cargar(ref: str, almacen: Almacen) -> Corrida:
+    if ref.isdigit():
+        return almacen.obtener(int(ref))
+    return leer_archivo(ref)
+
+
+@app.command("comparar")
+def comparar_cmd(
+    base: Annotated[str, typer.Argument(help="Número de corrida o archivo JSON exportado.")],
+    nueva: Annotated[str, typer.Argument(help="Número de corrida o archivo JSON exportado.")],
+    max_caida: Annotated[
+        float, typer.Option(help="Caída de la tasa de aprobación tolerada (0.02 = 2 pp).")
+    ] = 0.02,
+    alfa: Annotated[float, typer.Option(help="Nivel de significancia.")] = 0.05,
+    formato: Annotated[Formato, typer.Option()] = Formato.texto,
+    salida: Annotated[Path | None, typer.Option(help="Escribe el reporte en un archivo.")] = None,
+    db: DbOpcion = None,
+) -> None:
+    """Compara dos corridas caso por caso. Sale con código 1 si hay regresión."""
+    try:
+        with _almacen(db) as almacen:
+            corridas_ = (_cargar(base, almacen), _cargar(nueva, almacen))
+        cmp = comparar(*corridas_, max_caida=max_caida, alfa=alfa)
+    except (ErrorAlmacen, ValueError) as exc:
+        raise _fallar(str(exc)) from exc
+    texto = comparacion_md(cmp)
+    if salida:
+        salida.write_text(texto, encoding="utf-8")
+    if formato is Formato.md:
+        sys.stdout.write(texto)
+    else:
+        _imprimir_comparacion(cmp)
+    if cmp.veredicto == "regresion":
+        raise typer.Exit(1)
+
+
+def _imprimir_comparacion(cmp: Comparacion) -> None:
+    b, n = cmp.base, cmp.nueva
+    colores = {"mejora": "green", "regresion": "red", "sin_cambio": "yellow"}
+    titulos = {"mejora": "MEJORA", "regresion": "REGRESIÓN", "sin_cambio": "SIN CAMBIO"}
+    color = colores[cmp.veredicto]
+    con.print(
+        f"[bold {color}]{titulos[cmp.veredicto]}[/bold {color}]  "
+        f"{b.suite}: prompt {b.prompt} → {n.prompt}"
+    )
+    tabla = Table()
+    tabla.add_column("")
+    tabla.add_column("Base", justify="right")
+    tabla.add_column("Nueva", justify="right")
+    tabla.add_column("Diferencia", justify="right")
+    lo, hi = cmp.intervalo_puntaje
+    tabla.add_row(
+        "Tasa de aprobación",
+        pct(b.tasa_aprobacion),
+        pct(n.tasa_aprobacion),
+        pp(cmp.diferencia_tasa),
+    )
+    tabla.add_row(
+        "Puntaje medio",
+        f"{b.puntaje_medio:.3f}",
+        f"{n.puntaje_medio:.3f}",
+        f"{cmp.diferencia_puntaje:+.3f} [{lo:+.3f}, {hi:+.3f}]",
+    )
+    tabla.add_row("Latencia p50", f"{b.latencia(50):.0f} ms", f"{n.latencia(50):.0f} ms", "")
+    con.print(tabla)
+    con.print(
+        f"{cmp.casos_comunes} casos · {len(cmp.arreglos)} arreglados · "
+        f"{len(cmp.regresiones)} con regresión · McNemar p = {cmp.p_mcnemar:.3f}"
+    )
+    if cmp.regresiones:
+        con.print("[red]regresiones:[/red] " + ", ".join(c.caso_id for c in cmp.regresiones))
+    if cmp.arreglos:
+        con.print("[green]arreglados:[/green] " + ", ".join(c.caso_id for c in cmp.arreglos))
 
 
 @app.command("exportar")
