@@ -1,0 +1,181 @@
+nombre: tickets-soporte
+descripcion: >
+  Triaje de tickets de soporte de una tienda en línea: categoría, prioridad y número de pedido
+  en JSON. Incluye casos con varios temas, tono agresivo sin urgencia real, números que no son
+  de pedido y pedidos escritos de formas distintas.
+modelo: gemini-3.1-flash-lite
+temperatura: 0
+salida: json
+max_tokens: 200
+prompts:
+  v1: prompts/tickets_v1.txt
+  v2: prompts/tickets_v2.txt
+metricas:
+  - tipo: json_valido
+  - tipo: campo_igual
+    campo: categoria
+  - tipo: campo_igual
+    campo: prioridad
+  - tipo: campo_igual
+    campo: pedido
+casos:
+  - id: cobro-doble
+    entradas:
+      ticket: "Hola, me cobraron dos veces el pedido PED-48213, aparecen dos cargos de $1,249 en mi tarjeta. ¿Me pueden regresar uno?"
+    esperado: {categoria: facturacion, prioridad: alta, pedido: PED-48213}
+  - id: factura-rfc
+    entradas:
+      ticket: "Necesito la factura del pedido PED-51007 con mi RFC, ¿dónde la descargo?"
+    esperado: {categoria: facturacion, prioridad: media, pedido: PED-51007}
+  - id: cargo-no-reconocido
+    entradas:
+      ticket: "Me aparece un cargo de su tienda por $3,499 y yo no compré nada este mes. No tengo número de pedido porque no hice ninguno."
+    esperado: {categoria: facturacion, prioridad: alta, pedido: null}
+  - id: reembolso-tarda
+    entradas:
+      ticket: "Ya me aprobaron el reembolso del pedido 77120 hace una semana y todavía no veo el dinero en mi cuenta."
+    esperado: {categoria: facturacion, prioridad: media, pedido: PED-77120}
+  - id: metodos-pago
+    entradas:
+      ticket: "¿Aceptan pagos con transferencia o solo tarjeta? Quiero comprar una bicicleta."
+    esperado: {categoria: facturacion, prioridad: baja, pedido: null}
+  - id: meses-sin-intereses
+    entradas:
+      ticket: "Buen día, ¿tienen meses sin intereses con tarjetas de cualquier banco?"
+    esperado: {categoria: facturacion, prioridad: baja, pedido: null}
+  - id: envio-retraso-largo
+    entradas:
+      ticket: "Mi pedido PED-30455 tenía que llegar el 2 de noviembre y ya pasaron 15 días hábiles. Nadie me da razón."
+    esperado: {categoria: envio, prioridad: alta, pedido: PED-30455}
+  - id: envio-retraso-corto
+    entradas:
+      ticket: "El rastreo del pedido PED-30990 dice que llegaba ayer y no ha llegado, ¿saben algo?"
+    esperado: {categoria: envio, prioridad: media, pedido: PED-30990}
+  - id: cambiar-direccion
+    entradas:
+      ticket: "Me equivoqué en la dirección del pedido ped-61234, es calle Hidalgo 45 no 54. Todavía no lo envían."
+    esperado: {categoria: envio, prioridad: media, pedido: PED-61234}
+  - id: guia-no-es-pedido
+    entradas:
+      ticket: "La paquetería me dio la guía 7845120036 y dice 'excepción en la entrega'. ¿Qué significa?"
+    esperado: {categoria: envio, prioridad: media, pedido: null}
+  - id: paquete-danado
+    entradas:
+      ticket: "El paquete del pedido PED-22871 llegó aplastado y la caja de la licuadora rota por fuera, la licuadora parece estar bien."
+    esperado: {categoria: envio, prioridad: media, pedido: PED-22871}
+  - id: envio-internacional
+    entradas:
+      ticket: "¿Hacen envíos a Guatemala? Me interesa comprar varias cosas."
+    esperado: {categoria: envio, prioridad: baja, pedido: null}
+  - id: paquete-perdido
+    entradas:
+      ticket: "Pedido #PED-18002: la guía dice entregado desde hace 12 días pero a mi casa nunca llegó nada."
+    esperado: {categoria: envio, prioridad: alta, pedido: PED-18002}
+  - id: devolver-talla
+    entradas:
+      ticket: "Los tenis del pedido PED-40512 me quedaron chicos, quiero cambiarlos por un número más."
+    esperado: {categoria: devolucion, prioridad: media, pedido: PED-40512}
+  - id: politica-devolucion
+    entradas:
+      ticket: "¿Cuántos días tengo para devolver algo si no me gusta?"
+    esperado: {categoria: devolucion, prioridad: baja, pedido: null}
+  - id: devolucion-sin-etiqueta
+    entradas:
+      ticket: "Quiero devolver la chamarra del pedido PED 55410 pero ya le quité las etiquetas. ¿Todavía se puede?"
+    esperado: {categoria: devolucion, prioridad: media, pedido: PED-55410}
+  - id: producto-equivocado
+    entradas:
+      ticket: "Pedí una funda azul y me llegó una roja (pedido PED-66001). Quiero que me manden la correcta y regresarles esta."
+    esperado: {categoria: devolucion, prioridad: media, pedido: PED-66001}
+  - id: regalo-devolver
+    entradas:
+      ticket: "Me regalaron una cafetera que ya tengo. No tengo el ticket pero sí el número de pedido: 90031. ¿La puedo cambiar?"
+    esperado: {categoria: devolucion, prioridad: media, pedido: PED-90031}
+  - id: olvide-contrasena
+    entradas:
+      ticket: "No puedo entrar a mi cuenta, olvidé la contraseña y el correo de recuperación no me llega."
+    esperado: {categoria: cuenta, prioridad: media, pedido: null}
+  - id: acceso-no-autorizado
+    entradas:
+      ticket: "Alguien entró a mi cuenta y cambió la dirección de envío, me llegó un correo de inicio de sesión desde otro país."
+    esperado: {categoria: cuenta, prioridad: alta, pedido: null}
+  - id: cambiar-correo
+    entradas:
+      ticket: "Quiero cambiar el correo de mi cuenta porque ya no uso el de hotmail."
+    esperado: {categoria: cuenta, prioridad: media, pedido: null}
+  - id: borrar-cuenta
+    entradas:
+      ticket: "Por favor eliminen mi cuenta y todos mis datos personales."
+    esperado: {categoria: cuenta, prioridad: media, pedido: null}
+  - id: compra-desconocida-cuenta
+    entradas:
+      ticket: "En mi historial aparece el pedido PED-73315 que yo no hice y se cobró a mi tarjeta guardada. Creo que me hackearon."
+    esperado: {categoria: cuenta, prioridad: alta, pedido: PED-73315}
+  - id: newsletter
+    entradas:
+      ticket: "¿Cómo dejo de recibir sus correos de promociones?"
+    esperado: {categoria: cuenta, prioridad: baja, pedido: null}
+  - id: cargador-calienta
+    entradas:
+      ticket: "El cargador que compré (pedido PED-81220) se calienta muchísimo y hoy olió a quemado. Ya lo desconecté."
+    esperado: {categoria: producto, prioridad: alta, pedido: PED-81220}
+  - id: compatibilidad
+    entradas:
+      ticket: "¿La memoria microSD de 256 GB sirve para un Nintendo Switch?"
+    esperado: {categoria: producto, prioridad: baja, pedido: null}
+  - id: no-enciende
+    entradas:
+      ticket: "La bocina del pedido PED-35090 no enciende desde el primer día, ya la cargué toda la noche."
+    esperado: {categoria: producto, prioridad: media, pedido: PED-35090}
+  - id: garantia
+    entradas:
+      ticket: "Mi licuadora tiene 8 meses y el motor dejó de funcionar. ¿La cubre la garantía? Pedido PED-12007."
+    esperado: {categoria: producto, prioridad: media, pedido: PED-12007}
+  - id: instrucciones
+    entradas:
+      ticket: "¿Tienen el manual en español de la freidora de aire modelo AF-300? El que venía está en inglés."
+    esperado: {categoria: producto, prioridad: baja, pedido: null}
+  - id: chispas
+    entradas:
+      ticket: "la extensión eléctrica que me llegó saca chispas al conectar cualquier cosa!! pedido ped-44001"
+    esperado: {categoria: producto, prioridad: alta, pedido: PED-44001}
+  - id: enojado-sin-urgencia
+    entradas:
+      ticket: "ESTOY HARTO!!! LLEVO 2 DÍAS ESPERANDO QUE ME CONTESTEN CÓMO SE ARMA EL ESCRITORIO DEL PEDIDO PED-29981. PÉSIMO SERVICIO."
+    esperado: {categoria: producto, prioridad: media, pedido: PED-29981}
+  - id: amable-pero-urgente
+    entradas:
+      ticket: "Hola, buenas tardes, espero que estén muy bien. Solo para comentarles que veo tres cargos idénticos del pedido PED-50550. Gracias de antemano."
+    esperado: {categoria: facturacion, prioridad: alta, pedido: PED-50550}
+  - id: dos-temas-cobro-y-envio
+    entradas:
+      ticket: "Mi pedido PED-62018 viene un día tarde, no pasa nada. Lo que sí me preocupa es que me cobraron el envío dos veces."
+    esperado: {categoria: facturacion, prioridad: alta, pedido: PED-62018}
+  - id: dos-numeros
+    entradas:
+      ticket: "Tengo la factura F-2291 del pedido PED-33810 y el RFC está mal escrito, ¿la pueden corregir?"
+    esperado: {categoria: facturacion, prioridad: media, pedido: PED-33810}
+  - id: tarjeta-no-es-pedido
+    entradas:
+      ticket: "Mi tarjeta terminación 4417 fue rechazada tres veces al pagar. ¿Es problema de ustedes o del banco?"
+    esperado: {categoria: facturacion, prioridad: media, pedido: null}
+  - id: ingles
+    entradas:
+      ticket: "Hi, my order PED-27740 arrived but the headphones only play on the left side. Can I get a replacement?"
+    esperado: {categoria: producto, prioridad: media, pedido: PED-27740}
+  - id: faltas-ortografia
+    entradas:
+      ticket: "ola no me a yegado mi pedido el 58817 ise la compra ase 3 dias"
+    esperado: {categoria: envio, prioridad: media, pedido: PED-58817}
+  - id: actualizar-telefono
+    entradas:
+      ticket: "Necesito actualizar el número de teléfono de mi perfil, el sistema no me deja guardarlo."
+    esperado: {categoria: cuenta, prioridad: media, pedido: null}
+  - id: devolucion-dinero-no-llega
+    entradas:
+      ticket: "Devolví la tablet del pedido PED-70421 hace 20 días, ya les llegó según la guía, pero el reembolso no aparece."
+    esperado: {categoria: facturacion, prioridad: media, pedido: PED-70421}
+  - id: cambiar-tarjeta-guardada
+    entradas:
+      ticket: "¿Cómo elimino una tarjeta guardada de mi perfil?"
+    esperado: {categoria: facturacion, prioridad: baja, pedido: null}
