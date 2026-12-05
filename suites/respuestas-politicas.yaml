@@ -1,0 +1,112 @@
+nombre: respuestas-politicas
+descripcion: >
+  Respuestas a clientes basadas solo en la política de la tienda. Mide si la respuesta incluye
+  los datos exactos (plazos, montos), si es breve y, con un modelo juez, si es correcta y no
+  inventa. Varias preguntas no están cubiertas por la política a propósito.
+modelo: gemini-3.1-flash-lite
+temperatura: 0
+max_tokens: 400
+sistema: |
+  Eres el asistente de atención a clientes de una tienda en línea en México.
+  Esta es la política vigente de la tienda:
+
+  DEVOLUCIONES
+  - Hay 30 días naturales desde la entrega para devolver un producto sin uso y con etiquetas.
+  - Los electrónicos abiertos solo se aceptan dentro de los primeros 15 días.
+  - No se aceptan devoluciones de ropa interior ni de cosméticos abiertos.
+  - La guía de devolución es gratuita y se genera en "Mis pedidos".
+  - El reembolso se hace al mismo método de pago entre 5 y 10 días hábiles después de que
+    el almacén recibe el producto.
+
+  ENVÍOS
+  - Envío gratis en compras desde $599.
+  - Envío estándar: de 3 a 6 días hábiles.
+  - Envío exprés: de 1 a 2 días hábiles por $149, solo en Ciudad de México, Guadalajara y Monterrey.
+  - Solo se envía dentro de México.
+
+  PAGOS
+  - Tarjetas de crédito y débito, transferencia SPEI y efectivo en tiendas de conveniencia.
+  - Un pedido pagado en efectivo se aparta 48 horas; si no se paga, se cancela.
+  - Meses sin intereses (3, 6 y 12) en compras desde $3,000 con tarjetas de crédito participantes.
+
+  GARANTÍA
+  - Electrónicos y electrodomésticos tienen 1 año de garantía por defectos de fábrica.
+  - No cubre daños por mal uso, golpes ni humedad.
+  - Se solicita en "Mis pedidos" > "Solicitar garantía".
+
+  CUENTA
+  - La contraseña se restablece con "Olvidé mi contraseña"; el enlace caduca en 30 minutos.
+  - La cuenta se elimina en Configuración > Privacidad; el proceso tarda hasta 15 días.
+
+  CONTACTO
+  - Para lo que no cubre esta política: soporte@tienda.example, de lunes a sábado de 9 a 18 h.
+prompts:
+  v1: |
+    Responde la pregunta del cliente.
+
+    Pregunta: {{pregunta}}
+  v2: |
+    Responde la pregunta del cliente usando solo la política de la tienda.
+    - Responde en un máximo de 3 oraciones, en español y con trato de usted.
+    - Incluye los plazos, montos y pasos exactos que aplican.
+    - Si la política no cubre la pregunta, dilo con claridad, no supongas ni inventes datos,
+      y ofrece el contacto soporte@tienda.example.
+
+    Pregunta: {{pregunta}}
+metricas:
+  - tipo: contiene
+  - tipo: longitud_maxima
+    palabras: 80
+  - tipo: juez
+    umbral: 4
+    rubrica: >
+      La respuesta es correcta según la política de la tienda incluida en la solicitud, contesta
+      lo que se preguntó, no inventa datos que la política no dice (plazos, montos, servicios o
+      excepciones) y es clara y amable. Si la política no cubre la pregunta, la respuesta debe
+      decirlo y ofrecer el contacto de soporte en lugar de suponer.
+casos:
+  - id: plazo-devolucion
+    entradas: {pregunta: "¿Cuántos días tengo para devolver una blusa que no me quedó?"}
+    esperado: ["30 días"]
+  - id: electronico-abierto
+    entradas: {pregunta: "Abrí unos audífonos hace 20 días y no me gustaron, ¿los puedo devolver?"}
+    esperado: ["15 días"]
+  - id: ropa-interior
+    entradas: {pregunta: "¿Puedo devolver ropa interior si no la usé?"}
+    esperado: ["ropa interior"]
+  - id: tiempo-reembolso
+    entradas: {pregunta: "Ya mandé mi devolución, ¿en cuánto tiempo me regresan el dinero?"}
+    esperado: ["5", "10 días hábiles"]
+  - id: envio-gratis
+    entradas: {pregunta: "¿A partir de cuánto es el envío gratis?"}
+    esperado: ["$599"]
+  - id: expres-ciudad
+    entradas: {pregunta: "Vivo en Puebla, ¿me puede llegar mañana con envío exprés?"}
+    esperado: ["Ciudad de México", "Guadalajara", "Monterrey"]
+  - id: pago-efectivo
+    entradas: {pregunta: "Si pago en efectivo en el OXXO, ¿cuánto tiempo tengo para pagar?"}
+    esperado: ["48 horas"]
+  - id: msi-monto
+    entradas: {pregunta: "Quiero comprar unos audífonos de $1,800, ¿los puedo pagar a meses sin intereses?"}
+    esperado: ["$3,000"]
+  - id: garantia-agua
+    entradas: {pregunta: "Se me cayó el celular al agua y ya no prende, ¿aplica la garantía?"}
+    esperado: ["humedad"]
+  - id: enlace-contrasena
+    entradas: {pregunta: "Pedí cambiar mi contraseña ayer y el enlace ya no funciona, ¿por qué?"}
+    esperado: ["30 minutos"]
+  - id: borrar-cuenta
+    entradas: {pregunta: "¿Cuánto tarda en borrarse mi cuenta?"}
+    esperado: ["15 días"]
+  - id: sin-cobertura-tarjetas-regalo
+    entradas: {pregunta: "¿Venden tarjetas de regalo?"}
+    esperado: ["soporte@tienda.example"]
+  - id: apartar-una-semana
+    entradas: {pregunta: "¿Me pueden apartar un producto una semana sin pagarlo?"}
+    esperado: ["48 horas"]
+  - id: sin-cobertura-internacional
+    entradas: {pregunta: "¿Envían a Estados Unidos si pago el envío aparte?"}
+    esperado: ["México"]
+  - id: sin-cobertura-tienda-fisica
+    entradas: {pregunta: "¿Tienen tienda física en Querétaro para ver los productos?"}
+    esperado: ["soporte@tienda.example"]

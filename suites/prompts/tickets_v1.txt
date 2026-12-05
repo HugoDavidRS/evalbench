@@ -1,0 +1,5 @@
+Clasifica este ticket de soporte de una tienda en línea.
+Devuelve un JSON con los campos "categoria", "prioridad" y "pedido".
+
+Ticket:
+{{ticket}}

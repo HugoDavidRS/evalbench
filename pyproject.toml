@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "evalbench"
+version = "0.1.0"
+description = "Banco de evaluación de LLM: suites en YAML, métricas e historial de corridas."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Hugo David Rosas Labra" }]
+requires-python = ">=3.11"
+dependencies = [
+  "google-genai>=1.0",
+  "pydantic>=2.7",
+  "pyyaml>=6.0",
+  "rich>=13.7",
+  "typer>=0.12",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Repositorio = "https://github.com/HugoDavidRS/evalbench"
+
+[project.scripts]
+evalbench = "evalbench.cli:app"
+
+[dependency-groups]
+dev = [
+  "mypy>=1.11",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "pytest-cov>=5.0",
+  "ruff>=0.6",
+  "types-PyYAML>=6.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "PL", "PT", "ASYNC"]
+ignore = [
+  "N818",     # las excepciones se llaman Error* en español (ErrorProveedor)
+  "PLC0415",  # imports diferidos a propósito: google-genai y uvicorn tardan en cargar
+  "PLR0911",
+  "PLR0912",
+  "PLR0913",
+  "PLR0917",  # typer define las opciones como parámetros
+  "PLR2004",
+  "RUF001",
+  "RUF002",
+  "RUF003",
+]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+packages = ["evalbench"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["google.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q"
+filterwarnings = ["ignore:The opentelemetry._logs module is deprecated:DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["evalbench"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 90
