@@ -93,7 +93,7 @@ def test_run_errores_de_uso(entorno: Path, ruta_mini: Path) -> None:
     assert "todos los casos fallaron" in salida
 
 
-def test_corridas_ver_exportar_importar(entorno: Path, ruta_mini: Path) -> None:
+def test_corridas_ver_comparar_exportar_importar(entorno: Path, ruta_mini: Path) -> None:
     codigo, salida = invocar("corridas")
     assert "Todavía no hay corridas" in salida
     assert invocar("run", str(ruta_mini), "-p", "v1", "--rpm", "0", "--solo", "a")[0] == 0
@@ -108,12 +108,40 @@ def test_corridas_ver_exportar_importar(entorno: Path, ruta_mini: Path) -> None:
     assert codigo == 2
     assert "no existe la corrida 99" in salida
 
+    codigo, salida = invocar("comparar", "1", "2")
+    assert codigo == 0, salida
+    assert "SIN CAMBIO" in salida
     codigo, salida = invocar("exportar", "1", "base.json")
     assert codigo == 0
+    codigo, salida = invocar("comparar", "base.json", "2", "--formato", "md", "--salida", "r.md")
+    assert codigo == 0
+    assert salida.startswith("## Sin cambio significativo")
+    assert (entorno / "r.md").read_text(encoding="utf-8") == salida
     codigo, salida = invocar("importar", "base.json")
     assert (codigo, salida.strip()) == (0, "importada como corrida #3")
     assert invocar("exportar", "99", "x.json")[0] == 2
     assert invocar("importar", "x.json")[0] == 2
+    assert invocar("comparar", "1", "99")[0] == 2
+
+
+def test_comparar_con_regresion_sale_con_1(
+    entorno: Path, ruta_mini: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    assert invocar("run", str(ruta_mini), "-p", "v1", "--rpm", "0")[0] == 0
+
+    class Peor(Guionado):
+        def __init__(self, clave: str) -> None:
+            super().__init__(lambda s: '{"color": "azul"}')
+
+    monkeypatch.setattr(gemini, "ProveedorGemini", Peor)
+    assert invocar("run", str(ruta_mini), "-p", "v2", "--rpm", "0")[0] == 0
+    codigo, salida = invocar("comparar", "1", "2")
+    assert codigo == 1
+    assert "REGRESIÓN" in salida
+    assert "regresiones: b, c" in salida
+    codigo, salida = invocar("comparar", "2", "1")
+    assert codigo == 0
+    assert "arreglados: b, c" in salida
 
 
 def test_validar(entorno: Path, ruta_mini: Path) -> None:
